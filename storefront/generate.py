@@ -53,20 +53,23 @@ def _products_js(products):
     return json.dumps(slim, sort_keys=True)
 
 
-def _shell(title, body, products):
+def _shell(title, body, products, prefix=""):
+    # prefix is "" for index.html (site root) and "../" for pages under
+    # products/: all asset links are relative, so the store works both
+    # on GitHub Pages under /<repo>/ and served from any directory.
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="%sassets/style.css">
 </head>
 <body>
 <header>
   <div class="wrap">
-    <h1><a href="/">The Sample Store</a></h1>
-    <nav><a href="/">Products</a> <a href="#cart">Cart (<span id="cart-count">0</span>)</a></nav>
+    <h1><a href="%sindex.html">The Sample Store</a></h1>
+    <nav><a href="%sindex.html">Products</a> <a href="#cart">Cart (<span id="cart-count">0</span>)</a></nav>
   </div>
 </header>
 <main>
@@ -79,10 +82,10 @@ def _shell(title, body, products):
   <p>Built with the free digital-product storefront. No tracking, no cookies, no accounts.</p>
 </footer>
 <script>window.STOREFRONT_PRODUCTS = %s;</script>
-<script src="/assets/store.js"></script>
+<script src="%sassets/store.js"></script>
 </body>
 </html>
-""" % (_esc(title), body, _products_js(products))
+""" % (_esc(title), prefix, prefix, prefix, body, _products_js(products), prefix)
 
 
 def _cart_section():
@@ -113,14 +116,14 @@ def render_index(products):
     cards = []
     for p in products:
         cards.append("""<article class="card">
-  <img src="/%s" alt="%s cover" width="600" height="450">
+  <img src="%s" alt="%s cover" width="600" height="450">
   <div class="card-body">
     <h3>%s</h3>
     %s
     <p>%s</p>
     <p class="price">%s</p>
     <div class="btn-row">
-      <a class="btn btn-secondary" href="/products/%s.html">View</a>
+      <a class="btn btn-secondary" href="products/%s.html">View</a>
       <button class="btn" data-add="%s">Add to cart</button>
     </div>
   </div>
@@ -147,7 +150,7 @@ def render_index(products):
 def render_product(p, products):
     features = "\n".join("    <li>%s</li>" % _esc(f) for f in p.get("features", []))
     body = """<article class="product">
-  <div><img src="/%s" alt="%s cover" width="600" height="450"></div>
+  <div><img src="../%s" alt="%s cover" width="600" height="450"></div>
   <div>
     <h2>%s</h2>
     %s
@@ -177,7 +180,7 @@ def render_product(p, products):
     <p class="keybox" id="demo-key-out">No key generated yet.</p>
   </div>
 </article>
-<p><a href="/">&larr; Back to all products</a></p>
+<p><a href="../index.html">&larr; Back to all products</a></p>
 %s""" % (
         _esc(p["cover"]), _esc(p["name"]), _esc(p["name"]),
         _sample_badge(p), _esc(p["tagline"]),
@@ -188,7 +191,7 @@ def render_product(p, products):
         _esc(p["id"]), _esc(p.get("stripe_link", "#")), _esc(p.get("paypal_link", "#")),
         _cart_section(),
     )
-    return _shell("%s — The Sample Store" % p["name"], body, products)
+    return _shell("%s — The Sample Store" % p["name"], body, products, prefix="../")
 
 
 def build_site(root=None):

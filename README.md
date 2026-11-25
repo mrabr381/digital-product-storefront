@@ -1,6 +1,7 @@
 # Free Digital-Product Storefront 🛍️
 
 ![Digital Product Storefront — sell your downloads and keep every cent, a free storefront with 0% commission.](assets/hero.svg)
+[![GitHub stars](https://img.shields.io/github/stars/mrabr381/digital-product-storefront?style=social)](https://github.com/mrabr381/digital-product-storefront) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/muhammadabubakar)
 
 [![CI](https://github.com/mrabr381/digital-product-storefront/actions/workflows/ci.yml/badge.svg)](https://github.com/mrabr381/digital-product-storefront/actions/workflows/ci.yml)
 ![No account](https://img.shields.io/badge/account-none%20required-brightgreen.svg)
@@ -17,6 +18,14 @@ per-sale cut, no account, no tracking. Host it free on GitHub Pages.
 > — the store itself is the demo, live right now. All three products in it
 > are clearly labelled **sample products**: they are not real products for
 > sale. Swap them for yours with `python -m storefront add-product`.
+
+![The live storefront — three sample products with cover art, prices and a working cart.](assets/screenshot.png)
+
+*The live storefront: three sample products, prices, and the cart.*
+
+![Adding products to the cart — the total updates as each product is added.](assets/demo.gif)
+
+*Adding products to the cart: the total updates from $0.00 to $19.00, then $48.00.*
 
 ## What it is
 
