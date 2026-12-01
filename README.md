@@ -19,10 +19,6 @@ per-sale cut, no account, no tracking. Host it free on GitHub Pages.
 > are clearly labelled **sample products**: they are not real products for
 > sale. Swap them for yours with `python -m storefront add-product`.
 
-![The live storefront — three sample products with cover art, prices and a working cart.](assets/screenshot.png)
-
-*The live storefront: three sample products, prices, and the cart.*
-
 ![Adding products to the cart — the total updates as each product is added.](assets/demo.gif)
 
 *Adding products to the cart: the total updates from $0.00 to $19.00, then $48.00.*
